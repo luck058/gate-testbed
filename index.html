@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Test App setup</title>
+<style>body{font:18px/1.5 system-ui;max-width:34rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}button,a.b{display:block;width:100%;box-sizing:border-box;text-align:center;font:inherit;padding:.8rem;margin:.5rem 0 1.5rem;border:0;border-radius:.5rem;background:#1f5fbf;color:#fff;text-decoration:none}button:disabled{background:#767676}textarea{width:100%;box-sizing:border-box;font:14px monospace}.ok{color:#17692f;font-weight:600}</style>
+<h1>Set up the two test Apps</h1>
+<p>Do the steps in order, in one browser. These Apps can only reach the test repository you pick in steps 3 and 4.</p>
+<h2>1. Create the first App <span class=ok id=d1></span></h2><p>On the GitHub page that opens, press the green button. You come back here.</p><form method=post id=f1><input type=hidden name=manifest><button id=b1>Create the first App</button></form>
+<h2>2. Create the second App <span class=ok id=d2></span></h2><p>The same again.</p><form method=post id=f2><input type=hidden name=manifest><button id=b2>Create the second App</button></form>
+<h2>3. Install the first App</h2><p>Choose <b>Only select repositories</b>, pick <b>gate-testbed</b>, press Install. Then come back to this page.</p><a class=b id=i1 target=_blank rel=noopener>Install the first App</a>
+<h2>4. Install the second App</h2><p>The same choices.</p><a class=b id=i2 target=_blank rel=noopener>Install the second App</a>
+<h2>5. Copy the codes</h2><p>Paste them into the private box in the chat. They work once, for one hour.</p><textarea id=codes rows=3 readonly></textarea><button id=copy disabled>Copy the codes</button>
+<script>
+const apps={"1": {"name": "gate-test-publisher-1b1b", "url": "https://luck058.github.io/gate-testbed/", "public": false, "redirect_url": "https://luck058.github.io/gate-testbed/", "hook_attributes": {"url": "https://example.com/unused", "active": false}, "default_permissions": {"contents": "write", "pull_requests": "write", "checks": "write", "statuses": "write", "metadata": "read"}, "default_events": []}, "2": {"name": "gate-test-stranger-1b1b", "url": "https://luck058.github.io/gate-testbed/", "public": false, "redirect_url": "https://luck058.github.io/gate-testbed/", "hook_attributes": {"url": "https://example.com/unused", "active": false}, "default_permissions": {"contents": "write", "pull_requests": "write", "metadata": "read"}, "default_events": []}};
+const q=new URLSearchParams(location.search), n=q.get("state"), code=q.get("code");
+if((n==="1"||n==="2")&&code&&/^[A-Za-z0-9_-]+$/.test(code)){localStorage.setItem("gate-code-"+n,code);history.replaceState(null,"",location.pathname)}
+for(const k of ["1","2"]){const f=document.getElementById("f"+k);f.action="https://github.com/settings/apps/new?state="+k;f.manifest.value=JSON.stringify(apps[k]);
+ document.getElementById("i"+k).href="https://github.com/apps/"+apps[k].name+"/installations/new";
+ if(localStorage.getItem("gate-code-"+k)){document.getElementById("d"+k).textContent="done";document.getElementById("b"+k).disabled=true}}
+const a=localStorage.getItem("gate-code-1"),b=localStorage.getItem("gate-code-2"),t=document.getElementById("codes"),c=document.getElementById("copy");
+if(a&&b){t.value=a+" "+b;c.disabled=false}else t.value="Finish steps 1 and 2 first.";
+c.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);c.textContent="Copied"}catch{t.select();c.textContent="Select the text above and copy it"}};
+</script></html>
