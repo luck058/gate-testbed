@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Word count</title>
+<label for="text">Text</label>
+<textarea id="text"></textarea>
+<p>Words: <output id="words">0</output></p>
+<script>
+  document.getElementById("text").addEventListener("input", (event) => {
+    const words = event.target.value.trim().split(/\s+/).filter(Boolean);
+    document.getElementById("words").textContent = words.length;
+  });
+</script>
+</html>

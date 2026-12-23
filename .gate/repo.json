@@ -1,0 +1,10 @@
+{
+  "tests": [
+    {"name": "python", "run": ["python3", "-m", "pytest", "-q", "--junitxml=/job/results/python.xml", "tests"], "results": "junit"}
+  ],
+  "deciding_folder": "tests/gate",
+  "programs": {
+    "wordcount": {"run": ["python3", "wordcount.py"], "starts": ["--help"]}
+  },
+  "risky": []
+}
