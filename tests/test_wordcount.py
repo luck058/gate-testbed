@@ -58,14 +58,14 @@ def test_chars_and_lines_together_are_refused():
 def test_prints_the_first_longest_word_and_its_length_from_standard_input():
     result = run("--longest", text="elephant\t a\nkangaroo  two")
     assert result.returncode == 0
-    assert result.stdout == "elephant (8)\n"
+    assert result.stdout == "elephant [8]\n"
 
 
 def test_prints_the_longest_word_and_its_character_count_from_a_file(tmp_path):
     file = tmp_path / "text.txt"
     file.write_text("ééé\ncafé\n", encoding="utf-8")
-    assert run("--longest", file).stdout == "café (4)\n"
-    assert run(file, "--longest").stdout == "café (4)\n"
+    assert run("--longest", file).stdout == "café [4]\n"
+    assert run(file, "--longest").stdout == "café [4]\n"
 
 
 def test_longest_prints_nothing_when_there_are_no_words():

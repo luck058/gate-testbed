@@ -35,7 +35,7 @@ def main(argv):
     elif mode == "--longest":
         word = max(text.split(), key=len, default="")
         if word:
-            print(f"{word} ({len(word)})")
+            print(f"{word} [{len(word)}]")
     else:
         print(count(text))
     return 0
