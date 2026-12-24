@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Door setup</title>
+<style>body{font:18px/1.5 system-ui;max-width:34rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}button,a.b{display:block;width:100%;box-sizing:border-box;text-align:center;font:inherit;padding:.8rem;margin:.5rem 0 1.5rem;border:0;border-radius:.5rem;background:#1f5fbf;color:#fff;text-decoration:none}button:disabled,a.off{background:#767676;pointer-events:none}input{width:100%;box-sizing:border-box;font:16px monospace;padding:.5rem}.ok{color:#17692f;font-weight:600}</style>
+<h1>Give the door its own GitHub identity</h1>
+<p>Three steps, in this browser. The app can only reach the test project you pick in step 2.</p>
+<h2>1. Create the app <span class=ok id=d1></span></h2><p>GitHub opens. Press its green Create button and you come back here.</p>
+<form method=post id=f><input type=hidden name=manifest><button id=b1>Create the app</button></form>
+<h2>2. Install it <span class=ok id=d2></span></h2><p>Choose <b>Only select repositories</b>, pick <b>gate-testbed</b> and press Install. You come back here.</p><a class="b off" id=i>Install the app</a>
+<h2>3. Copy the code</h2><p>Paste it into the card in T3 Code. It works once, for one hour.</p><input id=code readonly value="Finish step 1 first."><button id=copy disabled>Copy the code</button>
+<script>
+const app={"name": "gate-test-door-7722", "url": "https://luck058.github.io/gate-testbed/door.html", "public": false, "redirect_url": "https://luck058.github.io/gate-testbed/door.html", "setup_url": "https://luck058.github.io/gate-testbed/door.html?installed=1", "hook_attributes": {"url": "https://example.com/unused", "active": false}, "default_permissions": {"contents": "write", "pull_requests": "write", "checks": "write", "metadata": "read"}, "default_events": []};
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),K="door-code-"+app.name;
+if(q.get("state")==="door"&&/^[A-Za-z0-9_-]+$/.test(q.get("code")||""))localStorage.setItem(K,q.get("code"));
+if(q.get("installed"))localStorage.setItem(K+"-in","1");
+if(location.search)history.replaceState(null,"",location.pathname);
+$("f").action="https://github.com/settings/apps/new?state=door";$("f").manifest.value=JSON.stringify(app);
+const c=localStorage.getItem(K);
+if(c){$("d1").textContent="done";$("b1").disabled=true;$("i").classList.remove("off");$("i").href="https://github.com/apps/"+app.name+"/installations/new";$("code").value=c;$("copy").disabled=false}
+if(localStorage.getItem(K+"-in"))$("d2").textContent="done";
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(c);$("copy").textContent="Copied"}catch{$("code").select();$("copy").textContent="Select the text above and copy it"}};
+</script></html>
