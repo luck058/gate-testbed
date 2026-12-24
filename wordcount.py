@@ -33,7 +33,9 @@ def main(argv):
     elif mode == "--lines":
         print(count_lines(text))
     elif mode == "--longest":
-        print(max(text.split(), key=len, default=""))
+        word = max(text.split(), key=len, default="")
+        if word:
+            print(f"{word} ({len(word)})")
     else:
         print(count(text))
     return 0

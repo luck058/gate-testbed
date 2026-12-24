@@ -55,21 +55,23 @@ def test_chars_and_lines_together_are_refused():
     assert run("--chars", "--lines").returncode == 2
 
 
-def test_prints_the_first_longest_word_from_standard_input():
-    result = run("--longest", text="zebra\t a\napple  two")
+def test_prints_the_first_longest_word_and_its_length_from_standard_input():
+    result = run("--longest", text="elephant\t a\nkangaroo  two")
     assert result.returncode == 0
-    assert result.stdout == "zebra\n"
+    assert result.stdout == "elephant (8)\n"
 
 
-def test_prints_the_longest_word_from_a_file(tmp_path):
+def test_prints_the_longest_word_and_its_character_count_from_a_file(tmp_path):
     file = tmp_path / "text.txt"
-    file.write_text("éé\nabc\n", encoding="utf-8")
-    assert run("--longest", file).stdout == "abc\n"
-    assert run(file, "--longest").stdout == "abc\n"
+    file.write_text("ééé\ncafé\n", encoding="utf-8")
+    assert run("--longest", file).stdout == "café (4)\n"
+    assert run(file, "--longest").stdout == "café (4)\n"
 
 
-def test_longest_word_in_whitespace_only_input_is_blank():
-    assert run("--longest", text=" \t\n").stdout == "\n"
+def test_longest_prints_nothing_when_there_are_no_words():
+    for text in ("", " \t\n"):
+        result = run("--longest", text=text)
+        assert (result.returncode, result.stdout, result.stderr) == (0, "", "")
 
 
 def test_longest_cannot_be_combined_with_another_mode():
