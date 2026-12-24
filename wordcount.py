@@ -1,4 +1,4 @@
-"""Count the words, characters or lines in a file or on standard input."""
+"""Count words, characters or lines, or find the longest word."""
 import sys
 
 
@@ -13,24 +13,29 @@ def count_lines(text):
 
 def main(argv):
     args = argv[1:]
+    modes = ("--chars", "--lines", "--longest")
     if args == ["--help"]:
-        print("usage: wordcount.py [--chars | --lines] [file]")
+        print(f"usage: wordcount.py [{' | '.join(modes)}] [file]")
         return 0
-    chars = "--chars" in args
-    lines = "--lines" in args
-    if chars and lines:
-        print("give only one of --chars and --lines", file=sys.stderr)
+    selected_modes = [mode for mode in modes if mode in args]
+    if len(selected_modes) > 1:
+        print(f"give only one of {' and '.join(selected_modes)}", file=sys.stderr)
         return 2
-    files = [arg for arg in args if arg not in ("--chars", "--lines")]
+    mode = selected_modes[0] if selected_modes else None
+    files = [arg for arg in args if arg not in modes]
     if len(files) > 1:
         print("give at most one file", file=sys.stderr)
         return 2
     # newline="" keeps CRLF as two characters, the same as standard input does here.
     text = open(files[0], encoding="utf-8", newline="").read() if files else sys.stdin.read()
-    if chars:
+    if mode == "--chars":
         print(len(text))
-    elif lines:
+    elif mode == "--lines":
         print(count_lines(text))
+    elif mode == "--longest":
+        word = max(text.split(), key=len, default="")
+        if word:
+            print(f"{word} ({len(word)})")
     else:
         print(count(text))
     return 0
