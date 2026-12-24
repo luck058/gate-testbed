@@ -19,3 +19,14 @@ def test_empty_input_is_zero():
 
 def test_two_files_are_refused():
     assert run("a", "b").returncode == 2
+
+
+def test_counts_characters_including_spaces_and_newlines():
+    assert run("--chars", text="one two\n").stdout == "8\n"
+
+
+def test_counts_characters_not_bytes_in_a_file(tmp_path):
+    file = tmp_path / "text.txt"
+    file.write_bytes("é\r\n".encode("utf-8"))
+    assert run("--chars", file).stdout == "3\n"
+    assert run(file, "--chars").stdout == "3\n"

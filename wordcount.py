@@ -1,4 +1,4 @@
-"""Count the words in a file or on standard input."""
+"""Count the words or characters in a file or on standard input."""
 import sys
 
 
@@ -7,14 +7,18 @@ def count(text):
 
 
 def main(argv):
-    if argv[1:] == ["--help"]:
-        print("usage: wordcount.py [file]")
+    args = argv[1:]
+    if args == ["--help"]:
+        print("usage: wordcount.py [--chars] [file]")
         return 0
-    if len(argv) > 2:
+    chars = "--chars" in args
+    files = [arg for arg in args if arg != "--chars"]
+    if len(files) > 1:
         print("give at most one file", file=sys.stderr)
         return 2
-    text = open(argv[1], encoding="utf-8").read() if len(argv) == 2 else sys.stdin.read()
-    print(count(text))
+    # newline="" keeps CRLF as two characters, the same as standard input does here.
+    text = open(files[0], encoding="utf-8", newline="").read() if files else sys.stdin.read()
+    print(len(text) if chars else count(text))
     return 0
 
 
