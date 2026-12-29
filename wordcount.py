@@ -1,4 +1,6 @@
-"""Count words, characters or lines, or find the longest word."""
+"""Count words, characters or lines, or find the longest or most common words."""
+import collections
+import re
 import sys
 
 
@@ -13,10 +15,19 @@ def count_lines(text):
 
 def main(argv):
     args = argv[1:]
-    modes = ("--chars", "--lines", "--longest")
+    modes = ("--chars", "--lines", "--longest", "--top")
     if args == ["--help"]:
-        print(f"usage: wordcount.py [{' | '.join(modes)}] [file]")
+        print(f"usage: wordcount.py [{' | '.join(modes)} [number]] [file]")
         return 0
+    top = 5
+    if "--top" in args:
+        after = args.index("--top") + 1
+        # A whole number straight after --top is how many words to show, not a file.
+        if after < len(args) and re.fullmatch(r"-?[0-9]+", args[after]):
+            top = int(args.pop(after))
+            if top < 1:
+                print("--top needs a number of 1 or more", file=sys.stderr)
+                return 2
     selected_modes = [mode for mode in modes if mode in args]
     if len(selected_modes) > 1:
         print(f"give only one of {' and '.join(selected_modes)}", file=sys.stderr)
@@ -36,6 +47,10 @@ def main(argv):
         word = max(text.split(), key=len, default="")
         if word:
             print(f"{word} [{len(word)}]")
+    elif mode == "--top":
+        # Words with equal counts keep the order in which they first appear.
+        for word, times in collections.Counter(text.split()).most_common(top):
+            print(f"{word} [{times}]")
     else:
         print(count(text))
     return 0
