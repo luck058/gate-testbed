@@ -129,3 +129,12 @@ def test_top_refuses_a_number_below_one():
         result = run("--top", number, text="one")
         assert (result.returncode, result.stdout) == (2, "")
         assert result.stderr == "--top needs a number of 1 or more\n"
+
+
+def test_version_prints_1_0():
+    result = run("--version")
+    assert (result.returncode, result.stdout, result.stderr) == (0, "1.0\n", "")
+
+
+def test_help_lists_version():
+    assert "--version" in run("--help").stdout

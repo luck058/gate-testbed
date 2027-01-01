@@ -18,6 +18,10 @@ def main(argv):
     modes = ("--chars", "--lines", "--longest", "--top")
     if args == ["--help"]:
         print(f"usage: wordcount.py [{' | '.join(modes)} [number]] [file]")
+        print("       wordcount.py --version")
+        return 0
+    if args == ["--version"]:
+        print("1.0")
         return 0
     top = 5
     if "--top" in args:
